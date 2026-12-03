@@ -17,7 +17,7 @@
 class MizaRetrievalEngine {
   constructor(config = {}) {
     this.config = {
-      serverBaseUrl: config.serverBaseUrl || 'http://localhost:3000',
+      serverBaseUrl: config.serverBaseUrl || 'https://mizan-quran-ai-production.up.railway.app',
       geminiApiKey: config.geminiApiKey || (typeof localStorage !== 'undefined' ? localStorage.getItem('miza_gemini_api_key') : null) || null,
       timeoutMs: config.timeoutMs || 15000,
       minRelevanceScore: config.minRelevanceScore !== undefined ? config.minRelevanceScore : 0.25,
