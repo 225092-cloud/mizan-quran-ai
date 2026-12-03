@@ -4,8 +4,8 @@
   "description": "Backend proxy server for Mizan Quran AI — searches IslamWeb, Quran Foundation, Google, and Gemini",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node server.js"
+  "start": "node backend/server.js",
+   "dev": "node backend/server.js"
   },
   "dependencies": {
     "express": "^4.18.2",
