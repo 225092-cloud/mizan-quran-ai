@@ -1194,7 +1194,16 @@ Reply ONLY with valid JSON (no markdown fences) in this exact shape:
 
   return res.json({ success: false, visionAvailable: false, reason: 'vision_request_failed' });
 });
-
+// =====================================================================
+// Home route
+app.get('/', (req, res) => {
+  res.json({
+    success: true,
+    message: 'Welcome to Mizan Quran AI',
+    status: 'Server is running',
+    health: '/api/health'
+  });
+});
 // =====================================================================
 // Health check
 // =====================================================================
