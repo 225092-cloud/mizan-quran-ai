@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mizan Quran AI — ميزان | رفيق القرآن بالذكاء الاصطناعي</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            emerald: {
+              950: '#061d18',
+              900: '#0c2822',
+              800: '#123e35',
+              700: '#1a564a',
+              600: '#227263',
+              500: '#2d9380',
+              400: '#40b8a1',
+              300: '#6ed1be',
+              200: '#a5e5d8',
+              100: '#daf6f0',
+              50: '#f0fdfa',
+            },
+            amber: {
+              300: '#f7e199',
+              400: '#f3d069',
+              500: '#d4af37',
+              600: '#b89728',
+              700: '#94751c',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Mobile & PWA Optimization -->
+  <meta name="theme-color" content="#061d18">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mizan Quran AI">
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Google Fonts & Custom CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📖</text></svg>">
+</head>
+
+<body class="bg-emerald-950 text-emerald-50 min-h-screen islamic-pattern-bg flex flex-col font-ui antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- ================= CLEAN MINIMAL TOP HEADER ================= -->
+  <header class="sticky top-0 z-40 bg-emerald-900/95 backdrop-blur-md border-b border-emerald-800/60 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between">
+      
+      <!-- Brand Logo & Title -->
+      <div class="flex items-center gap-3 cursor-pointer" id="header-brand-logo">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-amber-300 via-amber-500 to-amber-700 flex items-center justify-center shadow-lg shadow-amber-500/20 text-emerald-950 font-bold text-xl sm:text-2xl shrink-0">
+          <span>✨</span>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-2xl font-black tracking-tight gold-gradient-text font-ui leading-none">ميزان • Mizan</h1>
+          <p class="text-[11px] sm:text-xs text-emerald-300/80 font-medium mt-0.5">رفيقك القرآني بالذكاء الاصطناعي</p>
+        </div>
+      </div>
+
+      <!-- Current Active Section Indicator Badge -->
+      <div class="hidden md:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-950/70 border border-emerald-800/60 text-xs font-bold text-amber-300">
+        <span id="current-section-icon">✨</span>
+        <span id="current-section-label">مساعد ميزان القرآني</span>
+      </div>
+
+      <!-- Right Actions: Theme Toggle, Settings, and Accessible Hamburger Menu Icon (☰) -->
+      <div class="flex items-center gap-2">
+        <!-- Sun/Moon Theme Toggle (صباحي / مسائي) -->
+        <button id="theme-toggle-btn" class="w-10 h-10 rounded-xl bg-emerald-800/60 hover:bg-emerald-700/60 border border-emerald-700/40 text-amber-300 transition shadow-sm flex items-center justify-center text-lg cursor-pointer" title="تبديل الوضع (صباحي ☀️ / مسائي 🌙)" aria-label="Toggle Light and Dark Mode">
+          <span id="theme-toggle-icon">☀️</span>
+        </button>
+
+        <!-- Settings Button -->
+        <button id="open-settings-btn" class="w-10 h-10 rounded-xl bg-emerald-800/60 hover:bg-emerald-700/60 border border-emerald-700/40 text-amber-300 transition shadow-sm flex items-center justify-center text-lg cursor-pointer" title="الإعدادات ونظام الإضاءة" aria-label="Settings">
+          ⚙️
+        </button>
+
+        <!-- Hamburger Menu Button (☰) -->
+        <button id="hamburger-menu-btn" class="w-10 h-10 rounded-xl bg-gradient-to-r from-amber-400 to-amber-600 hover:from-amber-500 hover:to-amber-700 text-emerald-950 transition shadow-lg flex items-center justify-center text-2xl font-bold cursor-pointer" title="القائمة الرئيسية" aria-label="Open Navigation Menu">
+          ☰
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ================= RESPONSIVE NAVIGATION DRAWER (HAMBURGER MENU) ================= -->
+  <!-- Backdrop Overlay -->
+  <div id="drawer-overlay" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+  <!-- Drawer Slide-over Panel -->
+  <aside id="drawer-panel" class="fixed top-0 bottom-0 right-0 z-50 w-full max-w-sm bg-emerald-900 border-l border-emerald-700/60 shadow-2xl p-6 flex flex-col justify-between transform translate-x-full transition-transform duration-300 ease-in-out">
+    
+    <div>
+      <!-- Drawer Header -->
+      <div class="flex items-center justify-between pb-5 border-b border-emerald-800/70">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-300 to-amber-600 flex items-center justify-center text-emerald-950 font-bold text-lg">
+            <span>✨</span>
+          </div>
+          <div>
+            <h3 class="font-bold text-lg text-amber-300">Mizan Quran AI — ميزان</h3>
+            <span class="text-xs text-emerald-400">القائمة الرئيسية</span>
+          </div>
+        </div>
+        <button id="close-drawer-btn" class="p-2 rounded-xl text-emerald-400 hover:text-emerald-100 hover:bg-emerald-800/60 transition text-xl cursor-pointer" title="إغلاق القائمة" aria-label="Close Menu">
+          ✕
+        </button>
+      </div>
+
+      <!-- Exactly 3 Main Sections -->
+      <nav class="mt-6 space-y-3" id="main-nav-menu">
+        
+        <!-- SECTION 1: Holy Quran -->
+        <button data-section="quran" class="main-nav-item w-full text-right p-4 rounded-2xl transition flex items-start gap-4 border bg-emerald-950/40 hover:bg-emerald-800/50 border-emerald-800/50 text-emerald-100 cursor-pointer group">
+          <div class="w-12 h-12 rounded-xl bg-emerald-950/60 border border-emerald-700/60 flex items-center justify-center text-2xl shrink-0 group-hover:scale-105 transition">
+            📖
+          </div>
+          <div>
+            <h4 class="font-bold text-base font-ui text-emerald-100 group-hover:text-amber-300 transition flex items-center gap-2">
+              <span>المصحف الشريف</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30">114 سورة</span>
+            </h4>
+            <p class="text-xs text-emerald-200/80 mt-1 leading-relaxed">
+              تلاوة كاملة، التفسير الميسر، الترجمة، رفيق الحفظ، وخطة الختمة الذكية
+            </p>
+          </div>
+        </button>
+
+        <!-- SECTION 2: Mizan AI Chat (Default Active) -->
+        <button data-section="ai-chat" class="main-nav-item w-full text-right p-4 rounded-2xl transition flex items-start gap-4 border bg-emerald-800/80 border-amber-400 text-amber-200 shadow-md cursor-pointer group">
+          <div class="w-12 h-12 rounded-xl bg-emerald-950/60 border border-emerald-700/60 flex items-center justify-center text-2xl shrink-0 group-hover:scale-105 transition">
+            ✨
+          </div>
+          <div>
+            <h4 class="font-bold text-base font-ui text-amber-300 flex items-center gap-2">
+              <span>مساعد ميزان القرآني</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-800/80 text-emerald-300 border border-emerald-700/50">ذكاء إسلامي موثق</span>
+            </h4>
+            <p class="text-xs text-emerald-300/80 mt-1 leading-relaxed">
+              أسئلة دينية موثقة بروابط Quran.com وتفاسير معتمدة وصحيح السنة
+            </p>
+          </div>
+        </button>
+
+        <!-- SECTION 3: Prayer Companion -->
+        <button data-section="prayer" class="main-nav-item w-full text-right p-4 rounded-2xl transition flex items-start gap-4 border bg-emerald-950/40 hover:bg-emerald-800/50 border-emerald-800/50 text-emerald-100 cursor-pointer group">
+          <div class="w-12 h-12 rounded-xl bg-emerald-950/60 border border-emerald-700/60 flex items-center justify-center text-2xl shrink-0 group-hover:scale-105 transition">
+            🕌
+          </div>
+          <div>
+            <h4 class="font-bold text-base font-ui text-emerald-100 group-hover:text-amber-300 transition flex items-center gap-2">
+              <span>رفيق الصلاة والمواقيت</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-800/80 text-emerald-300 border border-emerald-700/50">منبه الفجر الذكي</span>
+            </h4>
+            <p class="text-xs text-emerald-300/80 mt-1 leading-relaxed">
+              مواقيت دقيقة، منبه الفجر، تحديات الاستيقاظ بالفيديو وسجادة الصلاة، ومتابعة الصلوات
+            </p>
+          </div>
+        </button>
+
+      </nav>
+    </div>
+
+    <!-- Drawer Footer Actions -->
+    <div class="pt-5 border-t border-emerald-800/70 space-y-3">
+      <div class="flex items-center justify-between text-xs text-emerald-300">
+        <span>مظهر التطبيق:</span>
+        <button id="drawer-theme-toggle" class="px-3 py-1.5 rounded-xl bg-emerald-950 border border-emerald-700 text-amber-300 font-bold flex items-center gap-1.5 cursor-pointer">
+          <span id="drawer-theme-icon">☀️</span>
+          <span id="drawer-theme-text">الوضع الصباحي</span>
+        </button>
+      </div>
+      <div class="text-center text-[11px] text-emerald-400/60">
+        Mizan Quran AI — ميزان • الإصدار المطور
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- ================= MAIN CONTENT APP CONTAINER ================= -->
+  <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 pb-36">
+
+    <!-- ================= SUB-NAVIGATION BAR: HOLY QURAN SECTION (HIDDEN ON DEFAULT AI CHAT HOME) ================= -->
+    <div id="quran-subnav-bar" class="hidden flex items-center gap-2 overflow-x-auto pb-4 mb-6 border-b border-emerald-800/40 text-xs shrink-0">
+      <button data-subtab="quran" class="quran-subtab-btn active px-4 py-2 rounded-xl font-bold transition bg-emerald-800 text-amber-300 border border-amber-400/40 flex items-center gap-1.5 whitespace-nowrap cursor-pointer shadow-sm">
+        <span>📖</span> المصحف الشريف
+      </button>
+      <button data-subtab="semantic-search" class="quran-subtab-btn px-4 py-2 rounded-xl font-bold transition bg-emerald-950/60 hover:bg-emerald-800/60 text-emerald-200 border border-emerald-800/40 flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
+        <span>🔍</span> البحث بالمشاعر
+      </button>
+      <button data-subtab="hifdh" class="quran-subtab-btn px-4 py-2 rounded-xl font-bold transition bg-emerald-950/60 hover:bg-emerald-800/60 text-emerald-200 border border-emerald-800/40 flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
+        <span>🧠</span> رفيق الحفظ
+      </button>
+      <button data-subtab="khatmah" class="quran-subtab-btn px-4 py-2 rounded-xl font-bold transition bg-emerald-950/60 hover:bg-emerald-800/60 text-emerald-200 border border-emerald-800/40 flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
+        <span>📅</span> خطة الختمة
+      </button>
+    </div>
+
+    <!-- ================= SUB-NAVIGATION BAR: PRAYER COMPANION SECTION ================= -->
+    <div id="prayer-subnav-bar" class="hidden flex items-center gap-2 overflow-x-auto pb-4 mb-6 border-b border-emerald-800/40 text-xs shrink-0">
+      <button data-subtab="prayer" class="prayer-subtab-btn active px-4 py-2 rounded-xl font-bold transition bg-emerald-800 text-amber-300 border border-amber-400/40 flex items-center gap-1.5 whitespace-nowrap cursor-pointer shadow-sm">
+        <span>🕌</span> المواقيت ومنبه الفجر
+      </button>
+      <button data-subtab="athkar" class="prayer-subtab-btn px-4 py-2 rounded-xl font-bold transition bg-emerald-950/60 hover:bg-emerald-800/60 text-emerald-200 border border-emerald-800/40 flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
+        <span>📿</span> الأذكار والمسبحة
+      </button>
+    </div>
+
+    <!-- ================= TAB 1: QURAN READER ================= -->
+    <section id="tab-panel-quran" class="tab-content-panel hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+        
+        <!-- Surahs Sidebar -->
+        <div class="lg:col-span-1 bg-emerald-900/40 border border-emerald-800/40 rounded-3xl p-4 flex flex-col h-[750px] shadow-xl">
+          <div class="mb-3">
+            <h3 class="font-bold text-base text-amber-300 mb-2 flex items-center justify-between">
+              <span>فهرس السور (114)</span>
+              <span class="text-xs text-emerald-400">كامل المصحف</span>
+            </h3>
+            <div class="relative flex items-center">
+              <input id="surah-search-input" type="text" placeholder="ابحث باسم السورة أو رقمها..." class="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-emerald-950/70 border border-emerald-800/60 text-emerald-100 placeholder-emerald-500 text-xs focus:outline-none focus:border-amber-400 transition">
+              <button id="voice-surah-search-btn" class="absolute left-2 p-1.5 rounded-lg text-emerald-400 hover:text-amber-300 transition" title="التحدث بالصوت للبحث">
+                🎙️
+              </button>
+            </div>
+          </div>
+          <div id="surah-list-container" class="flex-1 overflow-y-auto space-y-2 pr-1">
+            <!-- Dynamic Surahs List injected via app.js -->
+          </div>
+        </div>
+
+        <!-- Quran Verses Area -->
+        <div class="lg:col-span-3 bg-emerald-900/30 border border-emerald-800/40 rounded-3xl p-4 sm:p-6 shadow-xl flex flex-col min-h-[750px]">
+          
+          <!-- Top Bar for Current Surah & Controls -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-emerald-800/50">
+            <div>
+              <h2 id="current-surah-title" class="text-2xl font-bold text-amber-300 font-ui">سورة الفاتحة</h2>
+              <span id="surah-info-badge" class="text-xs text-emerald-400 font-medium">مكية • 7 آيات • الجزء الأول</span>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button id="toggle-reading-mode-btn" class="px-3.5 py-1.5 rounded-xl bg-emerald-800/70 hover:bg-emerald-700 border border-emerald-700 text-amber-300 text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
+                📖 وضع المصحف
+              </button>
+              <button id="hifdh-mask-toggle-btn" class="px-3 py-1.5 rounded-xl bg-emerald-800/50 hover:bg-emerald-700/60 border border-emerald-700/50 text-emerald-200 text-xs font-medium transition" title="إخفاء الكلمات لاختبار الحفظ">
+                👁️ حجب الكلمات
+              </button>
+            </div>
+          </div>
+
+          <!-- Quran Content View -->
+          <div id="quran-content-area" class="flex-1 overflow-y-auto pr-1">
+            <!-- Injected via app.js -->
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= TAB 2: MIZAN AI CHATBOT (DEFAULT HOMEPAGE) ================= -->
+    <section id="tab-panel-ai-chat" class="tab-content-panel">
+      <div class="max-w-4xl mx-auto bg-emerald-900/40 border border-emerald-800/40 rounded-3xl p-4 sm:p-5 shadow-2xl flex flex-col h-[calc(100vh-220px)] min-h-[500px] max-h-[760px]">
+        
+        <!-- Header -->
+        <div class="flex items-center justify-between pb-3 border-b border-emerald-800/50 shrink-0">
+          <div class="flex items-center gap-3">
+            <span class="text-3xl">✨</span>
+            <div>
+              <h2 class="text-xl font-bold text-amber-300">مساعد ميزان القرآني الذكي</h2>
+              <p class="text-xs text-emerald-300/80">تدبر، تفسير، أسباب نزول، وبلاغة قرآنية مدعومة بالذكاء الاصطناعي</p>
+            </div>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-emerald-800/80 text-amber-300 text-xs font-mono border border-amber-400/30">Mizan AI</span>
+        </div>
+
+        <!-- Suggestion Chips -->
+        <div class="flex items-center gap-2 overflow-x-auto py-2.5 border-b border-emerald-800/30 text-xs shrink-0">
+          <span class="text-emerald-400 font-bold whitespace-nowrap">💡 مقترحات سريعة:</span>
+          <button class="ai-prompt-chip whitespace-nowrap px-3 py-1 rounded-xl bg-emerald-950/60 hover:bg-emerald-800/60 text-emerald-200 border border-emerald-800/40 transition" data-prompt="ما حكم لبس الطرحة والحجاب في الإسلام؟">
+            🧕 حكم لبس الطرحة
+          </button>
+          <button class="ai-prompt-chip whitespace-nowrap px-3 py-1 rounded-xl bg-emerald-950/60 hover:bg-emerald-800/60 text-emerald-200 border border-emerald-800/40 transition" data-prompt="أشعر بضيق وهم في صدري، ما الهدايات القرآنية المناسبة؟">
+            🌧️ عند الضيق والحزن
+          </button>
+          <button class="ai-prompt-chip whitespace-nowrap px-3 py-1 rounded-xl bg-emerald-950/60 hover:bg-emerald-800/60 text-emerald-200 border border-emerald-800/40 transition" data-prompt="ما هي مفاتيح سعة الرزق والبركة من القرآن الكريم؟">
+            🌾 مفاتيح الرزق
+          </button>
+          <button class="ai-prompt-chip whitespace-nowrap px-3 py-1 rounded-xl bg-emerald-950/60 hover:bg-emerald-800/60 text-emerald-200 border border-emerald-800/40 transition" data-prompt="ما هي الدروس والعبر العظيمة في سورة يوسف؟">
+            👑 روائع سورة يوسف
+          </button>
+          <button class="ai-prompt-chip whitespace-nowrap px-3 py-1 rounded-xl bg-emerald-950/60 hover:bg-emerald-800/60 text-emerald-200 border border-emerald-800/40 transition" data-prompt="ما هي الفتن الأربع التي تعصم منها سورة الكهف؟">
+            🛡️ أسرار سورة الكهف
+          </button>
+        </div>
+
+        <!-- Messages Area -->
+        <div id="ai-chat-messages" class="flex-1 overflow-y-auto py-3 space-y-4 pr-1">
+          <div class="flex justify-end mb-4">
+            <div class="max-w-[85%] p-4 rounded-2xl bg-emerald-950/90 text-emerald-100 rounded-bl-none border border-amber-500/40 shadow-lg">
+              <div class="flex items-center gap-2 mb-2 text-xs text-amber-300 font-bold">
+                <span>✨ Mizan Quran AI — ميزان</span>
+              </div>
+              <p class="text-sm font-ui leading-relaxed">
+                أهلًا بك في ميزان، اسأل عن القرآن والإسلام.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Input Bar (Pinned at Bottom of Card) -->
+        <div class="pt-2 border-t border-emerald-800/60 flex items-center gap-2 shrink-0 bg-emerald-950/90 p-2 rounded-2xl border border-emerald-800/80 shadow-md">
+          <button id="voice-ai-chat-btn" class="p-2.5 rounded-xl bg-emerald-800/60 hover:bg-emerald-700/80 text-emerald-200 hover:text-amber-300 transition" title="التحدث بالصوت بدلاً من الكتابة">
+            🎙️
+          </button>
+          <input id="ai-chat-input" type="text" placeholder="اسأل عن أي آية، موضوع، أو تدبر قرآني..." class="flex-1 px-4 py-2.5 rounded-xl bg-emerald-900/60 border border-emerald-700/60 text-emerald-50 placeholder-emerald-400 text-sm focus:outline-none focus:border-amber-400 transition">
+          <button id="ai-chat-send-btn" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-600 hover:from-amber-500 hover:to-amber-700 text-emerald-950 font-bold text-sm transition shadow-lg flex items-center gap-1.5 cursor-pointer">
+            <span>إرسال</span>
+            <span>➤</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= TAB 3: SEMANTIC & EMOTION SEARCH ================= -->
+    <section id="tab-panel-semantic-search" class="tab-content-panel hidden">
+      <div class="max-w-5xl mx-auto space-y-6">
+        
+        <!-- Search Frame -->
+        <div class="p-6 rounded-3xl bg-emerald-900/40 border border-emerald-800/40 shadow-xl text-center">
+          <h2 class="text-2xl font-bold text-amber-300 mb-2">البحث الدلالي بالمشاعر والمواضيع</h2>
+          <p class="text-sm text-emerald-300/80 max-w-xl mx-auto mb-6">
+            ابحث بحالتك الشعورية أو ما يمر به قلبك اليوم، ليقترح عليك النظام الذكي الآيات القرآنية التي تلامس وجدانك مع تدبراتها العميقة.
+          </p>
+
+          <div class="max-w-2xl mx-auto flex items-center gap-2 mb-6">
+            <input id="semantic-search-input" type="text" placeholder="اكتب شعورك أو موضوعك (مثل: ضيق الصدر، قلق من المستقبل، طلب الرزق)..." class="flex-1 px-4 py-3.5 rounded-2xl bg-emerald-950/80 border border-emerald-800/60 text-emerald-100 placeholder-emerald-500 text-sm focus:outline-none focus:border-amber-400 transition">
+            <button id="voice-semantic-search-btn" class="p-3.5 rounded-2xl bg-emerald-800/80 hover:bg-emerald-700 text-emerald-100 hover:text-amber-300 border border-emerald-700 transition" title="البحث الصوتي بالمشاعر">
+              🎙️
+            </button>
+            <button id="semantic-search-btn" class="px-6 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-emerald-950 font-bold text-sm transition shadow-lg">
+              بحث
+            </button>
+          </div>
+
+          <!-- Quick Emotion Buttons -->
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            <button class="emotion-pill px-3.5 py-1.5 rounded-xl bg-emerald-950/60 hover:bg-emerald-800/80 text-emerald-200 border border-emerald-800/40 text-xs transition" data-keyword="حزن">
+              🌧️ حزن وضيق
+            </button>
+            <button class="emotion-pill px-3.5 py-1.5 rounded-xl bg-emerald-950/60 hover:bg-emerald-800/80 text-emerald-200 border border-emerald-800/40 text-xs transition" data-keyword="خوف">
+              🕊️ خوف وقلق
+            </button>
+            <button class="emotion-pill px-3.5 py-1.5 rounded-xl bg-emerald-950/60 hover:bg-emerald-800/80 text-emerald-200 border border-emerald-800/40 text-xs transition" data-keyword="رزق">
+              🌾 طلب الرزق
+            </button>
+            <button class="emotion-pill px-3.5 py-1.5 rounded-xl bg-emerald-950/60 hover:bg-emerald-800/80 text-emerald-200 border border-emerald-800/40 text-xs transition" data-keyword="توبة">
+              💧 توبة ومغفرة
+            </button>
+            <button class="emotion-pill px-3.5 py-1.5 rounded-xl bg-emerald-950/60 hover:bg-emerald-800/80 text-emerald-200 border border-emerald-800/40 text-xs transition" data-keyword="والدين">
+              🏡 بر الوالدين
+            </button>
+            <button class="emotion-pill px-3.5 py-1.5 rounded-xl bg-emerald-950/60 hover:bg-emerald-800/80 text-emerald-200 border border-emerald-800/40 text-xs transition" data-keyword="عدل">
+              ⚖️ العدل والأخلاق
+            </button>
+          </div>
+        </div>
+
+        <!-- Results Grid -->
+        <div id="semantic-results-container" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Injected via app.js -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= TAB 4: SURAH-BASED QURAN QUIZ & HIFDH ================= -->
+    <section id="tab-panel-hifdh" class="tab-content-panel hidden">
+      <div class="max-w-4xl mx-auto space-y-6">
+
+        <!-- SCREEN 1: Searchable 114 Surahs Directory -->
+        <div id="surah-quiz-selection-screen" class="space-y-6">
+          <div class="p-6 md:p-8 rounded-3xl bg-emerald-900/40 border border-emerald-800/40 shadow-xl text-center">
+            <div class="w-16 h-16 rounded-2xl bg-amber-400/20 text-amber-300 flex items-center justify-center text-3xl mx-auto mb-3 border border-amber-400/30">
+              🧠
+            </div>
+            <h2 class="text-2xl md:text-3xl font-black text-amber-300 font-ui mb-2">
+              اختبارات سور القرآن الكريم وتثبيت الحفظ
+            </h2>
+            <p class="text-xs sm:text-sm text-emerald-200/90 max-w-xl mx-auto mb-6">
+              اختر أي سورة من سور القرآن الـ 114 لبدء اختبار تفاعلي متخصص في آياتها، إكمالها، تفسيرها، وترتيبها.
+            </p>
+
+            <!-- Search Bar -->
+            <div class="max-w-md mx-auto relative flex items-center">
+              <input id="quiz-surah-search-input" type="text" placeholder="ابحث باسم السورة (مثل: الكهف، يوسف، الفلق) أو رقمها..." class="w-full pl-10 pr-4 py-3 rounded-2xl bg-emerald-950/80 border border-emerald-800/70 text-emerald-100 placeholder-emerald-500 text-sm focus:outline-none focus:border-amber-400 transition shadow-inner">
+              <span class="absolute left-3.5 text-emerald-400 text-base">🔍</span>
+            </div>
+          </div>
+
+          <!-- 114 Surahs Grid -->
+          <div id="quiz-surahs-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 max-h-[600px] overflow-y-auto pr-1">
+            <!-- Dynamically populated with 114 surahs -->
+          </div>
+        </div>
+
+        <!-- SCREEN 2: Active Quiz Answering Screen -->
+        <div id="surah-quiz-active-screen" class="hidden space-y-6">
+          
+          <!-- Surah Header & Quiz Mode Switcher -->
+          <div class="p-6 rounded-3xl bg-emerald-900/40 border border-emerald-800/40 shadow-xl">
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-emerald-800/60">
+              <div class="flex items-center gap-3">
+                <button id="quiz-back-to-surahs-btn" class="p-2.5 rounded-xl bg-emerald-950 hover:bg-emerald-800 border border-emerald-700 text-amber-300 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer" title="الرجوع لقائمة السور">
+                  <span>←</span>
+                  <span>تغيير السورة</span>
+                </button>
+                <div>
+                  <h3 id="quiz-active-surah-title" class="text-xl sm:text-2xl font-bold text-amber-300 font-ui">سورة الفاتحة</h3>
+                  <span id="quiz-active-surah-badge" class="text-xs text-emerald-400">7 آيات • مكية</span>
+                </div>
+              </div>
+
+              <!-- Mode Selector -->
+              <div class="flex items-center gap-1.5 p-1 bg-emerald-950/80 rounded-2xl border border-emerald-800">
+                <button id="quiz-mode-quick-btn" class="px-3 py-1.5 rounded-xl text-xs font-bold transition bg-emerald-800 text-amber-300 shadow cursor-pointer">
+                  ⚡ تدريبي سريع (5 أسئلة)
+                </button>
+                <button id="quiz-mode-comp-btn" class="px-3 py-1.5 rounded-xl text-xs font-bold transition text-emerald-300 hover:text-amber-200 cursor-pointer">
+                  📚 شامل للسورة كاملة
+                </button>
+              </div>
+            </div>
+
+            <!-- Progress Bar & Questions Count -->
+            <div class="pt-4 space-y-2">
+              <div class="flex items-center justify-between text-xs font-bold">
+                <span id="quiz-progress-text" class="text-amber-300">أجبت عن 0 من 5 أسئلة</span>
+                <span id="quiz-progress-pct" class="text-emerald-400 font-mono">0%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-emerald-950 overflow-hidden border border-emerald-800">
+                <div id="quiz-progress-bar-fill" class="h-full bg-gradient-to-r from-amber-400 to-amber-600 transition-all duration-300 w-0"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Question Set (Clean list where selecting an answer ONLY marks the option, NO immediate green/red) -->
+          <div id="quiz-questions-list" class="space-y-6">
+            <!-- Dynamic questions injected here -->
+          </div>
+
+          <!-- Unanswered Warning Notice -->
+          <div id="quiz-unanswered-warning" class="hidden p-4 rounded-2xl bg-amber-500/20 border border-amber-500/40 text-amber-200 text-xs flex items-center justify-between">
+            <span>⚠️ تنبيه: يتبقى لديك أسئلة لم تُجب عليها بعد. هل ترغب بالإرسال على أية حال؟</span>
+          </div>
+
+          <!-- Prominent Submit Answers Button -->
+          <div class="pt-2">
+            <button id="quiz-submit-answers-btn" class="w-full py-4 rounded-2xl bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-500 hover:to-amber-700 text-emerald-950 font-black text-base md:text-lg transition shadow-xl shadow-amber-500/20 flex items-center justify-center gap-2 cursor-pointer">
+              <span>✓</span>
+              <span>إرسال الإجابات والتقييم (Submit Answers)</span>
+            </button>
+          </div>
+
+        </div>
+
+        <!-- SCREEN 3: Results & Detailed Review Screen -->
+        <div id="surah-quiz-results-screen" class="hidden space-y-6">
+          
+          <!-- Score Summary Card -->
+          <div class="p-6 md:p-8 rounded-3xl bg-emerald-900/50 border-2 border-amber-400/60 shadow-2xl text-center space-y-4">
+            <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-amber-400 to-amber-600 text-emerald-950 flex items-center justify-center text-3xl mx-auto shadow-lg shadow-amber-500/20">
+              🏆
+            </div>
+            
+            <div>
+              <span class="text-xs text-emerald-400 font-bold block mb-1">نتيجة الاختبار النهائية:</span>
+              <div class="text-4xl md:text-5xl font-black font-mono gold-gradient-text" id="quiz-results-score">
+                5 / 5
+              </div>
+              <div class="text-base font-bold text-amber-300 font-mono mt-1" id="quiz-results-percentage">
+                100%
+              </div>
+            </div>
+
+            <p id="quiz-results-encouragement" class="text-sm font-bold text-emerald-100 font-ui leading-relaxed max-w-md mx-auto">
+              ما شاء الله! إتقان مبارك ونتيجة طيبة، زادك الله علماً وتثبيتاً لكتابه الكريم.
+            </p>
+
+            <!-- Action Buttons: Retake vs Choose Another Surah -->
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+              <button id="quiz-retake-btn" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-600 hover:from-amber-500 hover:to-amber-700 text-emerald-950 font-bold text-xs md:text-sm transition shadow-lg cursor-pointer flex items-center gap-1.5">
+                <span>🔄</span>
+                <span>إعادة الاختبار (أسئلة وترتيب جديد)</span>
+              </button>
+              <button id="quiz-choose-another-btn" class="px-5 py-3 rounded-2xl bg-emerald-950 hover:bg-emerald-800 border border-emerald-700 text-amber-300 font-bold text-xs md:text-sm transition cursor-pointer flex items-center gap-1.5">
+                <span>📖</span>
+                <span>اختيار سورة أخرى من الفهرس</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Review Heading -->
+          <div class="flex items-center justify-between px-2">
+            <h4 class="font-bold text-lg text-amber-300 flex items-center gap-2">
+              <span>📋</span>
+              <span>مراجعة الإجابات وشرح الآيات:</span>
+            </h4>
+            <span class="text-xs text-emerald-400">تفاسير معتمدة وميسرة</span>
+          </div>
+
+          <!-- Detailed Questions Review List -->
+          <div id="quiz-review-list" class="space-y-5">
+            <!-- Review cards injected after submission -->
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= TAB 5: KHATMAH PLANNER ================= -->
+    <section id="tab-panel-khatmah" class="tab-content-panel hidden">
+      <div class="max-w-4xl mx-auto space-y-6">
+        
+        <!-- Explanation Info Banner -->
+        <div class="p-5 rounded-3xl bg-emerald-950/70 border border-emerald-800/60 shadow-lg flex items-start gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-300 flex items-center justify-center text-2xl shrink-0 border border-amber-400/30">
+            <span>📅</span>
+          </div>
+          <div>
+            <h3 class="font-bold text-amber-300 text-base mb-1">ما هي خطة الختمة الذكية؟</h3>
+            <p class="text-xs text-emerald-200/90 leading-relaxed font-ui">
+              هذه الصفحة مخصصة لمساعدتك في <strong>ختم القرآن الكريم كاملاً (604 صفحات)</strong> وفق جدول زمني مريح تلتزم به.
+              اختر مدة الختمة التي تناسبك (مثل ختمة شهرية خلال 30 يوماً بمعدل جزء يومياً)، وسيقوم النظام تلقائياً بحساب عدد الصفحات المطلوب منك قراءتها كل يوم وتوزيعها على الصلوات الخمس (مثلاً 4 صفحات بعد كل فريضة). وكلما أنهيت قراءة صفحات، اضغط على زر التسجيل لترى مؤشر تقدمك يرتفع حتى تصل لـ 100%!
+            </p>
+          </div>
+        </div>
+
+        <!-- Progress Overview -->
+        <div class="p-6 rounded-3xl bg-emerald-900/40 border border-emerald-800/40 shadow-xl grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+          
+          <div class="text-center md:text-right">
+            <h2 class="text-xl font-bold text-amber-300 mb-1">تحديد مدة الختمة</h2>
+            <p class="text-xs text-emerald-300/80">اختر المدة لحساب الورد اليومي تلقائياً</p>
+            <div class="mt-4 flex items-center gap-2">
+              <label class="text-xs text-emerald-400 font-bold">المدة:</label>
+              <select id="khatmah-target-days-select" class="px-3.5 py-2 rounded-xl bg-emerald-950/90 border border-emerald-700 text-emerald-100 text-xs focus:outline-none focus:border-amber-400 font-bold">
+                <option value="7">7 أيام (ختمة أسبوعية مكثفة)</option>
+                <option value="14">14 يوماً (أسبوعين)</option>
+                <option value="30" selected>30 يوماً (ختمة شهرية / رمضان)</option>
+                <option value="60">60 يوماً (شهرين)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Progress Visual -->
+          <div class="text-center">
+            <div class="text-4xl font-black font-mono gold-gradient-text" id="khatmah-progress-pct">0%</div>
+            <div class="w-full bg-emerald-950/80 h-3.5 rounded-full mt-3 overflow-hidden border border-emerald-800/50">
+              <div id="khatmah-progress-bar" class="bg-gradient-to-r from-amber-400 to-amber-600 h-full transition-all duration-500" style="width: 0%;"></div>
+            </div>
+            <div id="khatmah-pages-count" class="text-xs text-emerald-300/90 mt-2 font-mono font-bold">0 / 604 صفحة</div>
+          </div>
+
+          <!-- Quick Actions & Daily Target -->
+          <div class="flex flex-col gap-2">
+            <div class="p-3 rounded-xl bg-emerald-950/80 border border-emerald-800/60 text-center">
+              <div class="text-xs text-emerald-400">الورد اليومي المطلوب</div>
+              <div id="khatmah-daily-target" class="text-lg font-bold text-amber-300 font-mono">21 صفحة</div>
+              <div id="khatmah-per-prayer" class="text-xs text-emerald-400/80">4 صفحات بعد كل صلاة</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="khatmah-add-page-btn" class="flex-1 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-emerald-950 font-bold text-xs transition shadow-md cursor-pointer">
+                + تسجيل قراءة صفحة
+              </button>
+              <button id="khatmah-minus-page-btn" class="px-3 py-2.5 rounded-xl bg-emerald-950/80 hover:bg-emerald-900 border border-emerald-700 text-emerald-300 text-xs transition" title="تراجع صفحة للخلف">
+                -1
+              </button>
+              <button id="khatmah-reset-btn" class="px-3 py-2.5 rounded-xl bg-red-950/50 hover:bg-red-900/60 border border-red-800/60 text-red-300 text-xs transition" title="تصفير الختمة للبدء من جديد">
+                🔄
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Bookmarks Section -->
+        <div class="p-6 rounded-3xl bg-emerald-900/40 border border-emerald-800/40 shadow-xl">
+          <h3 class="font-bold text-lg text-amber-300 mb-4 flex items-center gap-2">
+            <span>🔖</span>
+            <span>الإشارات المرجعية المحفوظة</span>
+          </h3>
+          <div id="bookmarks-list-container" class="space-y-3">
+            <!-- Injected via app.js -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= TAB 6: ATHKAR & TASBEEH ================= -->
+    <section id="tab-panel-athkar" class="tab-content-panel hidden">
+      <div class="max-w-4xl mx-auto space-y-6">
+        
+        <!-- Digital Tasbeeh Section -->
+        <div class="p-6 md:p-8 rounded-3xl bg-emerald-900/40 border border-emerald-800/40 shadow-xl text-center">
+          <h2 class="text-xl font-bold text-amber-300 mb-1">المسبحة الإلكترونية الذكية</h2>
+          <p class="text-xs text-emerald-300/80 mb-6">سَبِّحِ اسْمَ رَبِّكَ الْأَعْلَى</p>
+
+          <div class="flex flex-col items-center justify-center">
+            <button id="tasbeeh-click-btn" class="w-44 h-44 rounded-full bg-gradient-to-b from-emerald-800 to-emerald-950 border-4 border-amber-400/60 shadow-2xl flex flex-col items-center justify-center active:scale-95 transition cursor-pointer group">
+              <span class="text-xs text-emerald-300/70 mb-1">انقر للتسبيح</span>
+              <span id="tasbeeh-counter-display" class="text-5xl font-mono font-black text-amber-300 group-hover:scale-110 transition">0</span>
+            </button>
+
+            <button id="tasbeeh-reset-btn" class="mt-4 px-4 py-1.5 rounded-xl bg-emerald-950/80 hover:bg-emerald-900 border border-emerald-800 text-emerald-300 text-xs transition">
+              🔄 إعادة تصفير العداد
+            </button>
+          </div>
+        </div>
+
+        <!-- Athkar Categories & Cards -->
+        <div class="p-6 rounded-3xl bg-emerald-900/40 border border-emerald-800/40 shadow-xl">
+          <!-- Athkar Tabs -->
+          <div class="flex items-center gap-2 overflow-x-auto mb-6 border-b border-emerald-800/50 pb-4">
+            <button class="athkar-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition bg-emerald-800 text-amber-300 whitespace-nowrap" data-cat="sabah">
+              ☀️ أذكار الصباح (24 ذكراً)
+            </button>
+            <button class="athkar-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition text-emerald-200 whitespace-nowrap" data-cat="masaa">
+              🌙 أذكار المساء (24 ذكراً)
+            </button>
+            <button class="athkar-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition text-emerald-200 whitespace-nowrap" data-cat="postPrayer">
+              🕌 بعد الصلاة
+            </button>
+            <button class="athkar-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition text-emerald-200 whitespace-nowrap" data-cat="sleep">
+              🛌 أذكار النوم
+            </button>
+          </div>
+
+          <!-- Athkar List -->
+          <div id="athkar-list-container" class="space-y-4">
+            <!-- Dynamic Athkar injected -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= TAB 7: PRAYER TIMES & QIBLA ================= -->
+    <section id="tab-panel-prayer" class="tab-content-panel hidden">
+      <div class="max-w-4xl mx-auto space-y-6">
+        
+        <!-- Live Countdown & Location Header -->
+        <div class="p-6 md:p-8 rounded-3xl bg-emerald-900/40 border border-emerald-800/40 shadow-xl flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-3xl">🕌</span>
+              <h2 class="text-xl md:text-2xl font-bold text-amber-300">مواقيت الصلاة واتجاه القبلة</h2>
+            </div>
+            <p id="next-prayer-name" class="text-xs text-emerald-300 font-bold">المتبقي على الصلاة القادمة:</p>
+            <div id="next-prayer-countdown" class="text-4xl md:text-5xl font-black font-mono gold-gradient-text tracking-wider mt-1">
+              --:--:--
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <button id="detect-location-btn" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-emerald-950 font-bold text-xs transition flex items-center justify-center gap-2 shadow-md cursor-pointer">
+              <span>📍 تحديد موقعي الحالي تلقائياً (GPS)</span>
+            </button>
+            <div class="flex flex-wrap gap-1.5 justify-center">
+              <button class="city-pill-btn px-2.5 py-1 rounded-lg bg-emerald-950/80 hover:bg-emerald-800 text-emerald-200 text-xs border border-emerald-800 cursor-pointer" data-lat="21.4225" data-lng="39.8262" data-name="مكة المكرمة">مكة</button>
+              <button class="city-pill-btn px-2.5 py-1 rounded-lg bg-emerald-950/80 hover:bg-emerald-800 text-emerald-200 text-xs border border-emerald-800 cursor-pointer" data-lat="30.0444" data-lng="31.2357" data-name="القاهرة">القاهرة</button>
+              <button class="city-pill-btn px-2.5 py-1 rounded-lg bg-emerald-950/80 hover:bg-emerald-800 text-emerald-200 text-xs border border-emerald-800 cursor-pointer" data-lat="24.7136" data-lng="46.6753" data-name="الرياض">الرياض</button>
+              <button class="city-pill-btn px-2.5 py-1 rounded-lg bg-emerald-950/80 hover:bg-emerald-800 text-emerald-200 text-xs border border-emerald-800 cursor-pointer" data-lat="31.7683" data-lng="35.2137" data-name="القدس">القدس</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5 Prayers Cards Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3" id="prayer-times-grid">
+          <div class="p-4 rounded-2xl bg-emerald-950/60 border border-emerald-800/50 text-center">
+            <span class="text-xs text-emerald-400 block mb-1">الفجر</span>
+            <span id="prayer-time-fajr" class="text-lg font-bold font-mono text-amber-300">04:35</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-950/60 border border-emerald-800/50 text-center">
+            <span class="text-xs text-emerald-400 block mb-1">الشروق</span>
+            <span id="prayer-time-sunrise" class="text-lg font-bold font-mono text-emerald-200">06:00</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-950/60 border border-emerald-800/50 text-center">
+            <span class="text-xs text-emerald-400 block mb-1">الظهر</span>
+            <span id="prayer-time-dhuhr" class="text-lg font-bold font-mono text-amber-300">11:55</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-950/60 border border-emerald-800/50 text-center">
+            <span class="text-xs text-emerald-400 block mb-1">العصر</span>
+            <span id="prayer-time-asr" class="text-lg font-bold font-mono text-amber-300">15:15</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-950/60 border border-emerald-800/50 text-center">
+            <span class="text-xs text-emerald-400 block mb-1">المغرب</span>
+            <span id="prayer-time-maghrib" class="text-lg font-bold font-mono text-amber-300">17:45</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-950/60 border border-emerald-800/50 text-center">
+            <span class="text-xs text-emerald-400 block mb-1">العشاء</span>
+            <span id="prayer-time-isha" class="text-lg font-bold font-mono text-amber-300">19:05</span>
+          </div>
+        </div>
+
+        <!-- ================= FAJR SMART ALARM CONFIGURATION ================= -->
+        <div class="p-6 md:p-8 rounded-3xl bg-emerald-900/40 border border-emerald-800/40 shadow-xl space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-emerald-800/60">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-2xl bg-amber-400/20 text-amber-300 flex items-center justify-center text-xl border border-amber-400/30">
+                ⏰
+              </div>
+              <div>
+                <h3 class="font-bold text-lg text-amber-300">منبه الفجر الذكي وتحديات الاستيقاظ</h3>
+                <p class="text-xs text-emerald-300/80">نظام استيقاظ ذكي بدون زر إيقاف عادي — يتوقف فقط بإنجاز التحدي</p>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-emerald-800/80 text-amber-300 text-xs font-bold border border-amber-400/30">نظام الاستيقاظ الفعّال</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-center">
+            
+            <!-- Alarm Time Picker & Quick Presets -->
+            <div class="p-4 rounded-2xl bg-emerald-950/70 border border-emerald-800/60 space-y-3">
+              <label class="block text-xs font-bold text-emerald-300">
+                ⏱️ ضبط وقت المنبه:
+              </label>
+              <div class="flex items-center gap-3">
+                <input id="fajr-alarm-time-input" type="time" value="04:30" class="flex-1 px-4 py-2.5 rounded-xl bg-emerald-900/80 border border-emerald-700 text-amber-300 font-mono text-lg font-bold text-center focus:outline-none focus:border-amber-400 transition">
+                <button id="save-alarm-time-btn" class="px-4 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-amber-300 text-xs font-bold transition border border-emerald-700 cursor-pointer">
+                  حفظ الوقت
+                </button>
+              </div>
+
+              <!-- Presets -->
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <button id="preset-fajr-exact" class="px-2.5 py-1 rounded-lg bg-emerald-900/70 hover:bg-emerald-800 text-emerald-200 text-[11px] border border-emerald-800/70 cursor-pointer">مع أذان الفجر تماماً</button>
+                <button id="preset-fajr-15" class="px-2.5 py-1 rounded-lg bg-emerald-900/70 hover:bg-emerald-800 text-emerald-200 text-[11px] border border-emerald-800/70 cursor-pointer">قبل الفجر بـ 15 دقيقة</button>
+                <button id="preset-fajr-30" class="px-2.5 py-1 rounded-lg bg-emerald-900/70 hover:bg-emerald-800 text-emerald-200 text-[11px] border border-emerald-800/70 cursor-pointer">قبل الفجر بـ 30 دقيقة</button>
+              </div>
+            </div>
+
+            <!-- Alarm Audio Selection -->
+            <div class="p-4 rounded-2xl bg-emerald-950/70 border border-emerald-800/60 space-y-3">
+              <label class="block text-xs font-bold text-emerald-300">
+                🎵 نغمة المنبه الصوتية:
+              </label>
+              <select id="alarm-sound-select" class="w-full px-3.5 py-2.5 rounded-xl bg-emerald-900/80 border border-emerald-700 text-emerald-100 text-xs font-bold focus:outline-none focus:border-amber-400 transition cursor-pointer">
+                <option value="nasheed" selected>نشيد «الله يناديك سحراً» (الافتراضي)</option>
+                <option value="synth">نغمة روحانية هادئة (Web Audio Synthesizer)</option>
+                <option value="custom">رفع ملف صوتي خاص من جهازي...</option>
+              </select>
+
+              <div id="custom-audio-box" class="hidden flex items-center gap-2">
+                <input type="file" id="custom-alarm-audio-input" accept="audio/*" class="hidden">
+                <button id="trigger-custom-audio-upload-btn" class="w-full py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-amber-300 text-xs font-bold border border-emerald-700 transition cursor-pointer">
+                  📁 اختيار ملف صوتي من الجهاز
+                </button>
+              </div>
+              <div id="custom-audio-filename" class="text-[11px] text-emerald-400 truncate hidden"></div>
+
+              <!-- Test Playback Control & Status Display -->
+              <div class="pt-1">
+                <button id="preview-alarm-audio-btn" class="w-full py-2.5 px-3 rounded-xl bg-emerald-800/80 hover:bg-emerald-700/80 border border-amber-400/50 text-amber-300 text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer shadow-sm">
+                  <span id="preview-alarm-audio-icon">▶</span>
+                  <span id="preview-alarm-audio-text">استماع وتجربة النغمة (اختبار الصوت)</span>
+                </button>
+              </div>
+              <div id="alarm-audio-status" class="text-[11px] text-emerald-300 hidden bg-emerald-900/60 p-2 rounded-xl border border-emerald-700/60 text-center font-ui"></div>
+            </div>
+
+          </div>
+
+          <!-- Test Alarm Button -->
+          <div class="pt-2">
+            <button id="test-fajr-alarm-btn" class="w-full py-4 rounded-2xl bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-500 hover:to-amber-700 text-emerald-950 font-black text-sm md:text-base transition shadow-xl shadow-amber-500/20 flex items-center justify-center gap-2 cursor-pointer">
+              <span>🔔</span>
+              <span>تجربة منبه الفجر وبدء تحدي الاستيقاظ الآن</span>
+              <span class="text-xs font-normal bg-emerald-950/20 px-2 py-0.5 rounded-full">اختبار التجربة</span>
+            </button>
+          </div>
+
+        </div>
+
+        <!-- ================= VOLUNTARY PRAYER TRACKING DASHBOARD ================= -->
+        <div class="p-6 md:p-8 rounded-3xl bg-emerald-900/40 border border-emerald-800/40 shadow-xl space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-emerald-800/60">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-2xl bg-emerald-800/60 text-amber-300 flex items-center justify-center text-xl border border-emerald-700/60">
+                📊
+              </div>
+              <div>
+                <h3 class="font-bold text-lg text-amber-300">سجل متابعة الصلوات الخمس اليومية</h3>
+                <p class="text-xs text-emerald-300/80">متابعة شخصية تشجيعية لترسيخ الالتزام والبركة</p>
+              </div>
+            </div>
+            
+            <!-- Streak Badge -->
+            <div class="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-emerald-950/80 border border-amber-400/40 text-amber-300 text-xs font-bold">
+              <span>🔥 الالتزام المتصل:</span>
+              <span id="tracker-streak-days" class="font-mono text-sm">1 يوم</span>
+            </div>
+          </div>
+
+          <!-- 5 Prayers Checkboxes Grid -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3" id="prayer-tracker-checkboxes">
+            
+            <label class="p-3.5 rounded-2xl bg-emerald-950/70 border border-emerald-800/60 flex flex-col items-center justify-center gap-2 cursor-pointer hover:bg-emerald-900/50 transition text-center group">
+              <span class="text-xl">🌅</span>
+              <span class="text-xs font-bold text-emerald-200">صلاة الفجر</span>
+              <input type="checkbox" id="track-fajr" class="w-5 h-5 accent-amber-400 rounded cursor-pointer">
+            </label>
+
+            <label class="p-3.5 rounded-2xl bg-emerald-950/70 border border-emerald-800/60 flex flex-col items-center justify-center gap-2 cursor-pointer hover:bg-emerald-900/50 transition text-center group">
+              <span class="text-xl">☀️</span>
+              <span class="text-xs font-bold text-emerald-200">صلاة الظهر</span>
+              <input type="checkbox" id="track-dhuhr" class="w-5 h-5 accent-amber-400 rounded cursor-pointer">
+            </label>
+
+            <label class="p-3.5 rounded-2xl bg-emerald-950/70 border border-emerald-800/60 flex flex-col items-center justify-center gap-2 cursor-pointer hover:bg-emerald-900/50 transition text-center group">
+              <span class="text-xl">🌤️</span>
+              <span class="text-xs font-bold text-emerald-200">صلاة العصر</span>
+              <input type="checkbox" id="track-asr" class="w-5 h-5 accent-amber-400 rounded cursor-pointer">
+            </label>
+
+            <label class="p-3.5 rounded-2xl bg-emerald-950/70 border border-emerald-800/60 flex flex-col items-center justify-center gap-2 cursor-pointer hover:bg-emerald-900/50 transition text-center group">
+              <span class="text-xl">🌇</span>
+              <span class="text-xs font-bold text-emerald-200">صلاة المغرب</span>
+              <input type="checkbox" id="track-maghrib" class="w-5 h-5 accent-amber-400 rounded cursor-pointer">
+            </label>
+
+            <label class="p-3.5 rounded-2xl bg-emerald-950/70 border border-emerald-800/60 flex flex-col items-center justify-center gap-2 cursor-pointer hover:bg-emerald-900/50 transition text-center group">
+              <span class="text-xl">🌌</span>
+              <span class="text-xs font-bold text-emerald-200">صلاة العشاء</span>
+              <input type="checkbox" id="track-isha" class="w-5 h-5 accent-amber-400 rounded cursor-pointer">
+            </label>
+
+            <label class="p-3.5 rounded-2xl bg-emerald-950/70 border border-emerald-800/60 flex flex-col items-center justify-center gap-2 cursor-pointer hover:bg-emerald-900/50 transition text-center group">
+              <span class="text-xl">🌟</span>
+              <span class="text-xs font-bold text-emerald-200">السنن والوتر</span>
+              <input type="checkbox" id="track-sunan" class="w-5 h-5 accent-amber-400 rounded cursor-pointer">
+            </label>
+
+          </div>
+
+          <!-- Weekly Summary & Progress Bar -->
+          <div class="p-4 rounded-2xl bg-emerald-950/70 border border-emerald-800/60 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <div class="text-xs text-emerald-400 font-bold mb-1">نسبة إنجاز صلوات الأسبوع:</div>
+              <div class="text-2xl font-black font-mono gold-gradient-text" id="tracker-weekly-pct">0%</div>
+              <div class="text-[11px] text-emerald-300/80" id="tracker-weekly-sub">0 من 35 فريضة خلال آخر 7 أيام</div>
+            </div>
+
+            <!-- Past 7 days badges -->
+            <div class="flex items-center gap-1.5" id="tracker-week-badges">
+              <!-- Dynamically injected -->
+            </div>
+          </div>
+
+          <!-- Supportive Spiritual Quote -->
+          <div class="text-center text-xs text-emerald-400/90 italic font-ui">
+            «أَحَبُّ الأَعْمَالِ إِلَى اللَّهِ الصَّلاةُ عَلَى وَقْتِهَا» — متفق عليه
+          </div>
+
+        </div>
+
+        <!-- 3D Qibla Compass Section -->
+        <div class="p-6 md:p-8 rounded-3xl bg-emerald-900/40 border border-emerald-800/40 shadow-xl text-center">
+          <h3 class="font-bold text-lg text-amber-300 mb-1 flex items-center justify-center gap-2">
+            <span>🧭</span>
+            <span>بوصلة اتجاه القبلة نحو الكعبة المشرفة</span>
+          </h3>
+          <p class="text-xs text-emerald-300/80 mb-6">وجّه هاتفك أو رأس السهم ليشير إلى اتجاه الكعبة المشرفة</p>
+
+          <div class="compass-dial relative my-4">
+            <div id="qibla-compass-needle" class="compass-needle" style="transform: rotate(135deg);"></div>
+            <div class="w-12 h-12 rounded-full bg-emerald-950 border-2 border-amber-400 flex items-center justify-center text-amber-300 text-xs font-bold shadow-lg z-10">
+              🕋
+            </div>
+            <!-- Cardinal markers -->
+            <span class="absolute top-2 text-xs font-bold text-emerald-300">شمال</span>
+            <span class="absolute bottom-2 text-xs font-bold text-emerald-300">جنوب</span>
+            <span class="absolute right-2 text-xs font-bold text-emerald-300">شرق</span>
+            <span class="absolute left-2 text-xs font-bold text-emerald-300">غرب</span>
+          </div>
+
+          <div class="mt-4 text-sm font-ui">
+            <span class="text-emerald-300">زاوية القبلة:</span>
+            <span id="qibla-degree-badge" class="font-bold font-mono text-amber-300 text-base mr-1">135°</span>
+            <span class="text-xs text-emerald-400 block mt-1">(السهم الأحمر يشير باتجاه الكعبة المشرفة بمكة المكرمة)</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FLOATING AUDIO PLAYER BAR ================= -->
+  <div id="audio-player-bar" class="fixed bottom-0 left-0 right-0 z-50 bg-emerald-900/95 backdrop-blur-xl border-t border-emerald-700/60 shadow-2xl px-4 py-2 transition-transform duration-300">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
+      
+      <!-- Current Reciter & Surah Info -->
+      <div class="flex items-center gap-2.5">
+        <select id="audio-reciter-select" class="px-2.5 py-1.5 rounded-xl bg-emerald-950/80 border border-emerald-800 text-emerald-100 text-xs focus:outline-none">
+          <!-- Dynamic options injected via app.js -->
+        </select>
+        <div>
+          <div class="flex items-center gap-2">
+            <h4 id="audio-surah-title" class="font-bold text-xs md:text-sm text-amber-300">سورة الفاتحة</h4>
+            <span id="audio-ayah-number" class="text-xs text-emerald-300/80 font-mono">الآية: 1</span>
+          </div>
+          <!-- Audio wave animation -->
+          <div id="audio-wave-visual" class="hidden flex items-center gap-1 mt-0.5">
+            <span class="audio-bar"></span>
+            <span class="audio-bar"></span>
+            <span class="audio-bar"></span>
+            <span class="audio-bar"></span>
+            <span class="audio-bar"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls (Prev, Play/Pause, Next) -->
+      <div class="flex items-center gap-2.5">
+        <button id="audio-prev-btn" class="p-2 rounded-xl bg-emerald-800/60 hover:bg-emerald-700/80 text-emerald-100 text-xs transition" title="الآية السابقة">
+          ⏮
+        </button>
+        <button id="audio-play-btn" class="w-10 h-10 rounded-xl bg-gradient-to-r from-amber-400 to-amber-600 hover:from-amber-500 hover:to-amber-700 text-emerald-950 text-lg font-bold flex items-center justify-center transition shadow-lg shadow-amber-500/20 cursor-pointer">
+          ▶
+        </button>
+        <button id="audio-next-btn" class="p-2 rounded-xl bg-emerald-800/60 hover:bg-emerald-700/80 text-emerald-100 text-xs transition" title="الآية التالية">
+          ⏭
+        </button>
+      </div>
+
+      <!-- Speed, Options & Collapse Button -->
+      <div class="flex items-center gap-2">
+        <select id="audio-speed-select" class="px-2 py-1 rounded-xl bg-emerald-950/80 border border-emerald-800 text-emerald-200 text-xs focus:outline-none font-mono">
+          <option value="0.75">0.75x</option>
+          <option value="1.0" selected>1.0x</option>
+          <option value="1.25">1.25x</option>
+          <option value="1.5">1.5x</option>
+        </select>
+        <button id="audio-toggle-collapse-btn" class="px-2.5 py-1 rounded-xl bg-emerald-950/80 hover:bg-emerald-800 border border-emerald-700 text-amber-300 text-xs transition flex items-center gap-1" title="تصغير أو إخفاء شريط الصوت">
+          <span id="collapse-icon">▼</span>
+          <span class="hidden sm:inline text-[11px]">إخفاء</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Floating Audio Mini-Pill (When collapsed) -->
+  <div id="audio-mini-pill" class="fixed bottom-3 left-4 z-50 hidden">
+    <button id="audio-expand-pill-btn" class="px-4 py-2 rounded-full bg-emerald-800 border border-amber-400/60 shadow-2xl text-amber-300 text-xs font-bold flex items-center gap-2 hover:bg-emerald-700 transition cursor-pointer">
+      <span>🎙️ مشغل الصوت</span>
+      <span class="text-emerald-300 font-normal">▲ إظهار</span>
+    </button>
+  </div>
+
+  <!-- ================= SETTINGS MODAL ================= -->
+  <div id="settings-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="bg-emerald-900 border border-emerald-700/60 rounded-3xl p-6 max-w-md w-full shadow-2xl">
+      <div class="flex items-center justify-between pb-4 border-b border-emerald-800">
+        <h3 class="font-bold text-lg text-amber-300">⚙️ إعدادات التطبيق والإضاءة</h3>
+        <button id="close-settings-btn" class="text-emerald-400 hover:text-emerald-200 text-xl cursor-pointer">✕</button>
+      </div>
+
+      <div class="py-4 space-y-5">
+        <!-- Automatic & Manual Lighting Theme System -->
+        <div>
+          <label class="block text-xs font-bold text-emerald-300 mb-2">
+            🌓 نظام الإضاءة والمظهر (تلقائي / يدوي):
+          </label>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" id="theme-mode-auto-btn" class="theme-mode-option-btn p-2.5 rounded-xl border text-xs font-bold transition flex flex-col items-center gap-1 cursor-pointer bg-emerald-800 border-amber-400 text-amber-200" data-theme-mode="auto">
+              <span class="text-base">⚡</span>
+              <span>تلقائي</span>
+              <span class="text-[9px] text-emerald-400 font-normal">حسب الشروق والغروب</span>
+            </button>
+            <button type="button" id="theme-mode-light-btn" class="theme-mode-option-btn p-2.5 rounded-xl border text-xs font-bold transition flex flex-col items-center gap-1 cursor-pointer bg-emerald-950/80 border-emerald-800 text-emerald-300" data-theme-mode="light">
+              <span class="text-base">☀️</span>
+              <span>صباحي</span>
+              <span class="text-[9px] text-emerald-400 font-normal">المظهر الفاتح</span>
+            </button>
+            <button type="button" id="theme-mode-dark-btn" class="theme-mode-option-btn p-2.5 rounded-xl border text-xs font-bold transition flex flex-col items-center gap-1 cursor-pointer bg-emerald-950/80 border-emerald-800 text-emerald-300" data-theme-mode="dark">
+              <span class="text-base">🌙</span>
+              <span>مسائي</span>
+              <span class="text-[9px] text-emerald-400 font-normal">المظهر الداكن</span>
+            </button>
+          </div>
+          <p class="text-[11px] text-emerald-300/80 mt-2 leading-relaxed" id="theme-mode-description">
+            الوضع التلقائي يفعّل المظهر الصباحي تلقائيًا عند شروق الشمس المحلي، والمظهر المسائي عند غروبها حسب توقيت مدينتك.
+          </p>
+        </div>
+
+        <!-- Trusted Islamic Sources Info -->
+        <div class="p-3.5 rounded-2xl bg-emerald-950/70 border border-emerald-800/70 text-xs text-emerald-200 space-y-1.5">
+          <div class="font-bold text-amber-300 flex items-center gap-1.5">
+            <span>🏛️</span>
+            <span>نظام البحث والاستدلال المعتمد:</span>
+          </div>
+          <p class="text-[11px] text-emerald-300/90 leading-relaxed font-ui">
+            التطبيق يستند حصريًا إلى أمهات المصادر الإسلامية الموثقة (مصحف وتفاسير جامعة الملك سعود KSU، مجمع الملك فهد، وموسوعة الدرر السنية Hadith)، خاليًا تمامًا من التوليد الآلي والذكاء الاصطناعي التوليدي.
+          </p>
+        </div>
+
+        <!-- Font Size Slider -->
+        <div>
+          <div class="flex justify-between text-xs font-bold text-emerald-300 mb-1.5">
+            <span>حجم خط الآيات القرآنية:</span>
+            <span id="font-size-value" class="font-mono text-amber-300">28px</span>
+          </div>
+          <input id="font-size-slider" type="range" min="20" max="44" value="28" class="w-full accent-amber-400">
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-emerald-800 flex justify-end gap-2">
+        <button id="save-settings-btn" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-emerald-950 font-bold text-xs transition shadow-md cursor-pointer">
+          حفظ وإغلاق
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= AYAH CARD STUDIO MODAL ================= -->
+  <div id="card-studio-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 hidden">
+    <div class="bg-emerald-900 border border-emerald-700/60 rounded-3xl p-5 md:p-6 max-w-xl w-full shadow-2xl max-h-[92vh] flex flex-col">
+      <div class="flex items-center justify-between pb-3 border-b border-emerald-800 shrink-0">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">🎨</span>
+          <h3 class="font-bold text-lg text-amber-300">صانع بطاقات الآيات للمشاركة</h3>
+        </div>
+        <button id="close-card-studio-btn" class="text-emerald-400 hover:text-emerald-200 text-2xl cursor-pointer">✕</button>
+      </div>
+
+      <!-- Live Canvas Preview Container -->
+      <div class="flex-1 overflow-y-auto py-3 text-center">
+        <canvas id="card-studio-canvas" class="w-full max-w-[270px] sm:max-w-[320px] rounded-2xl shadow-2xl mx-auto border border-amber-400/30"></canvas>
+      </div>
+
+      <!-- Options & Themes -->
+      <div class="pt-3 border-t border-emerald-800 shrink-0 space-y-3">
+        <!-- Theme Selectors -->
+        <div class="flex flex-wrap items-center justify-center gap-1.5">
+          <button class="card-theme-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-800 text-amber-300 border border-amber-400 cursor-pointer" data-theme="emerald">🌿 زمردي</button>
+          <button class="card-theme-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-950/80 text-emerald-200 border border-emerald-800 cursor-pointer" data-theme="midnight">🌌 سماء الليل</button>
+          <button class="card-theme-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-950/80 text-emerald-200 border border-emerald-800 cursor-pointer" data-theme="ivory">📜 عاجي</button>
+          <button class="card-theme-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-950/80 text-emerald-200 border border-emerald-800 cursor-pointer" data-theme="gold">👑 ذهبي</button>
+        </div>
+
+        <!-- Controls & Export Actions -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <label class="flex items-center gap-2 text-xs text-emerald-300 cursor-pointer">
+            <input type="checkbox" id="card-studio-toggle-trans" checked class="accent-amber-400 rounded">
+            <span>تضمين الترجمة الإنجليزية</span>
+          </label>
+          <div class="flex items-center gap-2">
+            <button id="card-studio-download-btn" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-emerald-950 font-bold text-xs transition shadow-md flex items-center gap-1.5 cursor-pointer">
+              <span>💾 تحميل كصورة (PNG)</span>
+            </button>
+            <button id="card-studio-share-btn" class="px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-amber-300 font-bold text-xs transition border border-emerald-700 flex items-center gap-1.5 cursor-pointer">
+              <span>📲 مشاركة</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FAJR AWAKENING CHALLENGE SCREEN (NO NORMAL DISMISS) ================= -->
+  <div id="fajr-challenge-modal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 hidden">
+    <div class="bg-emerald-900 border-2 border-amber-400 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl text-center space-y-6 animate-pulse-glow">
+      
+      <!-- Alarm Bell & Pulsing Icon -->
+      <div class="w-20 h-20 rounded-full bg-amber-500/20 text-amber-300 border-2 border-amber-400 flex items-center justify-center text-4xl mx-auto shadow-2xl animate-bounce">
+        ⏰
+      </div>
+
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-black text-amber-300 font-ui mb-2">
+          حان الآن موعد صلاة الفجر!
+        </h2>
+        <div class="text-lg font-bold text-emerald-200 font-quran mb-1">
+          «الصَّلَاةُ خَيْرٌ مِنَ النَّوْمِ»
+        </div>
+        <p class="text-xs text-emerald-300/90 leading-relaxed font-ui mt-2">
+          صوت المنبه يعمل الآن — لإيقاف المنبه بالكامل، أنجز أحد التحديين المباركين التاليين:
+        </p>
+      </div>
+
+      <!-- Challenge Option Cards -->
+      <div class="space-y-3.5 text-right">
+        
+        <!-- Challenge 1: Video Challenge -->
+        <button id="start-video-challenge-btn" class="w-full p-4 rounded-2xl bg-emerald-950/80 hover:bg-emerald-950 border-2 border-amber-400/60 hover:border-amber-400 transition flex items-start gap-3.5 group cursor-pointer shadow-lg">
+          <div class="w-12 h-12 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center text-2xl shrink-0 group-hover:scale-105 transition border border-amber-400/30">
+            🎬
+          </div>
+          <div class="flex-1">
+            <h4 class="font-bold text-sm text-amber-300 group-hover:text-amber-200 transition flex items-center justify-between">
+              <span>تحدي الفيديو الإسلامي (5 أسئلة)</span>
+              <span class="text-[10px] bg-amber-400/20 px-2 py-0.5 rounded-full border border-amber-400/30">≤ 180 ثانية</span>
+            </h4>
+            <p class="text-xs text-emerald-300/80 mt-1 leading-relaxed font-ui">
+              مشاهدة مقطع تربوي قصير (أقل من 3 دقائق) والإجابة على 5 أسئلة لاجتياز التحدي (4/5 كحد أدنى)
+            </p>
+          </div>
+        </button>
+
+        <!-- Challenge 2: Prayer Rug Photo Challenge -->
+        <button id="start-photo-challenge-btn" class="w-full p-4 rounded-2xl bg-emerald-950/80 hover:bg-emerald-950 border-2 border-emerald-700/60 hover:border-amber-400 transition flex items-start gap-3.5 group cursor-pointer shadow-lg">
+          <div class="w-12 h-12 rounded-xl bg-emerald-800/60 text-amber-300 flex items-center justify-center text-2xl shrink-0 group-hover:scale-105 transition border border-emerald-700">
+            📸
+          </div>
+          <div class="flex-1">
+            <h4 class="font-bold text-sm text-emerald-100 group-hover:text-amber-200 transition flex items-center justify-between">
+              <span>تحدي تصوير سجادة الصلاة</span>
+              <span class="text-[10px] bg-emerald-800/60 px-2 py-0.5 rounded-full border border-emerald-700">مهلة 3 دقائق</span>
+            </h4>
+            <p class="text-xs text-emerald-300/80 mt-1 leading-relaxed font-ui">
+              إيقاف مؤقت للمنبه لمدة 3 دقائق لالتقاط صورة مباشرة لسجادة الصلاة المفروشة باتجاه القبلة
+            </p>
+          </div>
+        </button>
+
+      </div>
+
+      <div class="text-[11px] text-emerald-400/70 font-ui">
+        💡 تنبيه: لا يوجد زر إغلاق تقليدي للمنبه؛ يُغلق المنبه تلقائياً عند اجتياز التحدي بنجاح.
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= 5-QUESTION VIDEO CHALLENGE MODAL ================= -->
+  <div id="video-quiz-modal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 hidden">
+    <div class="bg-emerald-900 border border-emerald-700/80 rounded-3xl p-5 sm:p-6 max-w-2xl w-full shadow-2xl max-h-[94vh] flex flex-col">
+      
+      <!-- Header -->
+      <div class="flex items-center justify-between pb-3 border-b border-emerald-800 shrink-0">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">🎬</span>
+          <div>
+            <h3 class="font-bold text-base sm:text-lg text-amber-300" id="video-modal-title">تحدي الفيديو واختبار الـ 5 أسئلة</h3>
+            <p class="text-[11px] text-emerald-400" id="video-modal-publisher">Yaqeen Institute for Islamic Research</p>
+          </div>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-mono border border-amber-400/30" id="video-modal-duration">
+          ⏱️ مدة المقطع: ≤ 180 ثانية
+        </span>
+      </div>
+
+      <!-- Scrollable Video & Questions Area -->
+      <div class="flex-1 overflow-y-auto py-4 space-y-5 pr-1">
+        
+        <!-- Video Embed & Player Container -->
+        <div id="video-embed-container" class="relative rounded-2xl overflow-hidden border border-emerald-800 shadow-xl bg-black aspect-video flex items-center justify-center">
+          
+          <!-- HTML5 Video Player -->
+          <video id="video-challenge-player" class="w-full h-full object-contain hidden" playsinline controls preload="metadata"></video>
+
+          <!-- Iframe Embed Player -->
+          <iframe id="video-challenge-iframe" class="w-full h-full aspect-video" src="" title="Islamic Educational Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+
+          <!-- Loading Indicator Overlay -->
+          <div id="video-loading-indicator" class="absolute inset-0 bg-black/85 flex flex-col items-center justify-center text-amber-300 gap-2.5 z-10 transition-opacity">
+            <div class="w-9 h-9 border-3 border-amber-400 border-t-transparent rounded-full animate-spin"></div>
+            <span class="text-xs font-bold font-ui">جاري تحضير المقطع التعليمي... ⏳</span>
+          </div>
+
+          <!-- Play Button Overlay -->
+          <button type="button" id="video-play-btn-overlay" class="absolute inset-0 flex flex-col items-center justify-center bg-black/55 hover:bg-black/35 transition cursor-pointer text-amber-300 z-20 group">
+            <span class="w-16 h-16 rounded-full bg-gradient-to-r from-amber-400 to-amber-600 text-emerald-950 flex items-center justify-center text-2xl font-black shadow-2xl group-hover:scale-110 transition pr-0.5">▶</span>
+            <span class="mt-3 text-xs sm:text-sm font-bold bg-emerald-950/90 px-4 py-1.5 rounded-full border border-amber-400/40 text-amber-200 shadow-md">تشغيل المقطع المرئي</span>
+          </button>
+
+          <!-- Error & Recovery Overlay -->
+          <div id="video-error-overlay" class="hidden absolute inset-0 bg-black/95 p-4 flex flex-col items-center justify-center text-center gap-3 z-30">
+            <span class="text-3xl">⚠️</span>
+            <p class="text-xs text-red-200 max-w-sm font-ui leading-relaxed" id="video-error-message">
+              تعذر تشغيل المقطع المرئي مباشرة بسبب قيود اتصال الشبكة أو المتصفح. يمكنك الضغط على إعادة المحاولة أو فتح المقطع في نافذة مستقلة.
+            </p>
+            <div class="flex items-center gap-2">
+              <button type="button" id="video-retry-btn" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-emerald-950 font-bold text-xs transition cursor-pointer shadow-md">
+                🔄 إعادة المحاولة
+              </button>
+              <a id="video-external-link" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-emerald-900 hover:bg-emerald-800 border border-emerald-700 text-amber-300 font-bold text-xs transition flex items-center gap-1">
+                <span>🔗 فتح في نافذة مستقلة</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="p-3 rounded-xl bg-emerald-950/70 border border-emerald-800/60 text-xs text-emerald-300">
+          💡 بعد إنهاء مشاهدة المقطع، أجب عن الأسئلة الخمسة التالية بدقة. (يشترط 4 إجابات صحيحة على الأقل لإيقاف المنبه).
+        </div>
+
+        <!-- 5 Questions Container -->
+        <div id="video-quiz-questions-list" class="space-y-4">
+          <!-- Dynamically injected via app.js -->
+        </div>
+
+        <!-- Feedback & Error Box -->
+        <div id="video-quiz-feedback" class="hidden p-4 rounded-2xl"></div>
+
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="pt-3 border-t border-emerald-800 shrink-0 flex items-center justify-between gap-3">
+        <button id="switch-to-photo-from-video-btn" class="px-4 py-2.5 rounded-xl bg-emerald-950 hover:bg-emerald-800 border border-emerald-700 text-emerald-300 text-xs transition cursor-pointer">
+          📸 الانتقال لتحدي السجادة
+        </button>
+
+        <button id="submit-video-quiz-btn" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-600 hover:from-amber-500 hover:to-amber-700 text-emerald-950 font-bold text-sm transition shadow-lg cursor-pointer">
+          إرسال الإجابات والتحقق ➔
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= PRAYER RUG PHOTO CHALLENGE MODAL ================= -->
+  <div id="photo-challenge-modal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 hidden">
+    <div class="bg-emerald-900 border border-emerald-700/80 rounded-3xl p-5 sm:p-6 max-w-lg w-full shadow-2xl max-h-[94vh] flex flex-col">
+      
+      <!-- Header with 3-Minute Live Countdown -->
+      <div class="flex items-center justify-between pb-3 border-b border-emerald-800 shrink-0">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">📸</span>
+          <div>
+            <h3 class="font-bold text-base sm:text-lg text-amber-300">تحدي تصوير سجادة الصلاة</h3>
+            <p class="text-[11px] text-emerald-400">إيقاف مؤقت للمنبه لمدة 3 دقائق</p>
+          </div>
+        </div>
+        <div class="text-center">
+          <span class="text-[10px] text-emerald-400 block">الوقت المتبقي:</span>
+          <span id="photo-timer-countdown-display" class="font-mono text-xl font-bold text-amber-300">03:00</span>
+        </div>
+      </div>
+
+      <div class="flex-1 overflow-y-auto py-4 space-y-4">
+        
+        <!-- Daily Varied Instruction Box -->
+        <div class="p-4 rounded-2xl bg-emerald-950/80 border border-emerald-800/80 space-y-1">
+          <div class="text-xs font-bold text-amber-300 flex items-center gap-1.5" id="photo-instruction-title">
+            <span>📋 التعليمات اليومية لتصوير السجادة:</span>
+          </div>
+          <p class="text-xs text-emerald-200/90 leading-relaxed font-ui" id="photo-instruction-desc">
+            افرد سجادة الصلاة بالكامل باتجاه القبلة والتقط صورة مباشرة تظهر محراب السجادة وأطرافها بوضوح.
+          </p>
+        </div>
+
+        <!-- Image Capture & Preview Area (Camera Only - No Gallery Upload) -->
+        <div class="p-4 rounded-2xl bg-emerald-950/60 border border-emerald-700/80 text-center space-y-3">
+          
+          <!-- Live Viewfinder & Preview Container -->
+          <div id="camera-viewfinder-container" class="relative rounded-2xl overflow-hidden bg-black aspect-video max-h-60 border border-emerald-700/80 flex items-center justify-center">
+            
+            <!-- Live Camera Stream -->
+            <video id="prayer-rug-camera-stream" class="w-full h-full object-cover hidden" autoplay playsinline muted></video>
+
+            <!-- Placeholder before camera is activated -->
+            <div id="photo-empty-placeholder" class="p-6 text-center text-emerald-300">
+              <div class="text-4xl mb-2">📸</div>
+              <p class="text-xs font-bold text-emerald-200">التقاط سجادة الصلاة عبر كاميرا الجهاز</p>
+              <span class="text-[11px] text-emerald-400/80 mt-1 block">انقر على الزر بالأسفل لتشغيل الكاميرا والتقاط صورة حية</span>
+            </div>
+
+            <!-- Captured Image Preview (Confirmation & Retake) -->
+            <img id="prayer-rug-preview-img" src="" alt="معاينة سجادة الصلاة الملتقطة" class="w-full h-full object-contain hidden border border-amber-400/40">
+
+            <!-- Camera Permission & Error Box -->
+            <div id="camera-permission-error" class="hidden absolute inset-0 bg-red-950/95 p-4 flex flex-col items-center justify-center text-center text-xs text-red-200 space-y-2 z-10">
+              <span class="text-2xl">📷⚠️</span>
+              <p class="font-bold text-amber-300" id="camera-error-title">تعذر الوصول إلى كاميرا الجهاز</p>
+              <p class="text-[11px] leading-relaxed text-red-200" id="camera-error-desc">
+                يرجى السماح للتطبيق باستخدام الكاميرا من إعدادات المتصفح لالتقاط سجادة الصلاة.
+              </p>
+              <button type="button" id="camera-retry-perm-btn" class="px-3.5 py-1.5 rounded-xl bg-amber-500 text-emerald-950 font-bold text-[11px] transition cursor-pointer shadow">
+                🔄 إعادة طلب إذن الكاميرا
+              </button>
+            </div>
+          </div>
+
+          <!-- Controls: Open Camera / Capture / Retake -->
+          <div class="flex items-center gap-2">
+            <button type="button" id="trigger-camera-capture-btn" class="flex-1 py-3 rounded-xl bg-emerald-800/90 hover:bg-emerald-700 border border-amber-400/50 text-amber-300 font-bold text-xs transition flex items-center justify-center gap-2 cursor-pointer shadow-md">
+              <span id="camera-action-icon">📷</span>
+              <span id="camera-action-text">تشغيل الكاميرا والتقاط صورة</span>
+            </button>
+            
+            <button type="button" id="retake-camera-photo-btn" class="hidden py-3 px-4 rounded-xl bg-emerald-950 hover:bg-emerald-900 border border-emerald-700 text-emerald-300 font-bold text-xs transition cursor-pointer">
+              🔄 إعادة الالتقاط
+            </button>
+          </div>
+        </div>
+
+        <!-- Verification Feedback Message -->
+        <div id="photo-verification-feedback" class="hidden p-3.5 rounded-xl text-xs font-ui"></div>
+
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="pt-3 border-t border-emerald-800 shrink-0 flex items-center justify-between gap-3">
+        <button id="switch-to-video-from-photo-btn" class="px-4 py-2.5 rounded-xl bg-emerald-950 hover:bg-emerald-800 border border-emerald-700 text-emerald-300 text-xs transition cursor-pointer">
+          🎬 الانتقال لتحدي الفيديو
+        </button>
+
+        <button id="verify-prayer-rug-btn" class="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-emerald-950 font-bold text-xs transition shadow-lg cursor-pointer">
+          التحقق من الصورة وإيقاف المنبه ✓
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= EXACT SUCCESS MESSAGE MODAL ================= -->
+  <div id="success-celebration-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 hidden">
+    <div class="bg-emerald-900 border-2 border-amber-400 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl text-center space-y-6">
+      
+      <!-- Celebration Icon -->
+      <div class="w-20 h-20 rounded-full bg-gradient-to-tr from-amber-400 to-amber-600 text-emerald-950 flex items-center justify-center text-4xl mx-auto shadow-2xl shadow-amber-500/30">
+        ❤️
+      </div>
+
+      <!-- EXACT REQUIRED ARABIC MESSAGE -->
+      <div>
+        <h2 class="text-xl sm:text-2xl font-black text-amber-300 font-ui leading-relaxed">
+          ما شاء الله، أحسنت! يلا قوم توضأ وصلّي الفجر، ربنا يتقبّل منك ❤️
+        </h2>
+        <p class="text-xs text-emerald-300/80 mt-2 font-ui">
+          تم اجتياز تحدي الاستيقاظ بنجاح وإيقاف المنبه تماماً. بارك الله في يومك ورزقك القبول.
+        </p>
+      </div>
+
+      <!-- Voluntary Prayer Logging -->
+      <div class="p-3.5 rounded-2xl bg-emerald-950/70 border border-emerald-800/80 text-right">
+        <label class="flex items-center gap-2.5 text-xs text-emerald-200 cursor-pointer">
+          <input type="checkbox" id="success-log-fajr-cb" class="w-4 h-4 accent-amber-400 rounded">
+          <span>تسجيل أداء صلاة الفجر الآن في جدول المتابعة اليومي</span>
+        </label>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="space-y-2.5 pt-1">
+        <button id="success-return-to-companion-btn" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-600 hover:from-amber-500 hover:to-amber-700 text-emerald-950 font-black text-sm transition shadow-lg cursor-pointer">
+          🕌 الذهاب إلى رفيق الصلاة والمواقيت
+        </button>
+
+        <button id="success-ask-ai-followup-btn" class="w-full py-2.5 rounded-xl bg-emerald-800/80 hover:bg-emerald-700 border border-emerald-700 text-amber-300 font-bold text-xs transition cursor-pointer">
+          ✨ اسأل ميزان AI حول درس وتدبر اليوم
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Application Scripts -->
+  <script src="js/quran-data.js"></script>
+  <script src="js/retrieval-engine.js"></script>
+  <script src="js/ai-assistant.js"></script>
+  <script src="js/video-library.js"></script>
+  <script src="js/fajr-alarm.js"></script>
+  <script src="js/prayer-qibla.js"></script>
+  <script src="js/prayer-companion.js"></script>
+  <script src="js/semantic-search.js"></script>
+  <script src="js/audio-player.js"></script>
+  <script src="js/hifdh-assistant.js"></script>
+  <script src="js/surah-quiz.js"></script>
+  <script src="js/khatmah-planner.js"></script>
+  <script src="js/athkar-data.js"></script>
+  <script src="js/card-studio.js"></script>
+  <script src="js/voice-recognition.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
