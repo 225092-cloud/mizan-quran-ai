@@ -1656,7 +1656,16 @@ app.post('/api/knowledge/save-verified', (req, res) => {
     return res.status(500).json({ success: false, error: 'تعذر حفظ المحتوى الموثق.' });
   }
 });
-
+// Home route
+// =====================================================================
+app.get('/', (req, res) => {
+  res.json({
+    success: true,
+    message: 'Welcome to Mizan Quran AI',
+    status: 'Server is running',
+    health: '/api/health'
+  });
+});
 // =====================================================================
 // Health check
 // =====================================================================
