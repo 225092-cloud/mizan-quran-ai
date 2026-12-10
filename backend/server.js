@@ -1796,7 +1796,15 @@ app.post('/api/vision/verify-prayer-rug', async (req, res) => {
     });
   }
 });
-
+// Home route
+app.get('/', (req, res) => {
+  res.json({
+    success: true,
+    message: 'Welcome to Mizan Quran AI',
+    status: 'Server is running',
+    health: '/api/health'
+  });
+});
 // =====================================================================
 // Health check
 // =====================================================================
