@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="mz-admin">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>نظرة عامة · ميزان — لوحة المشرف</title>
+  <meta name="description" content="نموذج أولي لواجهة لوحة مشرف ميزان — بيانات تجريبية فقط." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#0f1a17" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <a class="mz-skip" href="#mz-main">تخطَّ إلى المحتوى</a>
+
+  <!-- ============ Sidebar ============ -->
+  <aside class="mz-side" id="mz-side" aria-label="التنقل الرئيسي">
+    <div class="mz-brand">
+      <span class="mz-brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M8 19h8"/><path d="M4 7.5h16"/><path d="M7 7.5 4.5 12.5h5L7 7.5Z"/><path d="M17 7.5l-2.5 5h5L17 7.5Z"/><circle cx="12" cy="4.3" r="1"/></svg>
+      </span>
+      <span class="mz-brand-text">
+        <b>ميزان</b>
+        <span class="mz-eyebrow" dir="ltr">MIZAN · ADMIN</span>
+      </span>
+    </div>
+
+    <nav class="mz-nav" aria-label="أقسام اللوحة">
+      <p class="mz-nav-label">مساحة العمل</p>
+      <a class="mz-nav-item" href="#/overview" data-nav="overview">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        <span>نظرة عامة</span>
+      </a>
+      <a class="mz-nav-item" href="#/users" data-nav="users">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>المستخدمون</span>
+        <span class="mz-nav-count" id="badge-users">—</span>
+      </a>
+      <a class="mz-nav-item" href="#/questions" data-nav="questions">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>الأسئلة</span>
+        <span class="mz-nav-count" id="badge-questions">—</span>
+      </a>
+      <a class="mz-nav-item" href="#/knowledge" data-nav="knowledge">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <span>قاعدة المعرفة</span>
+        <span class="mz-nav-count" id="badge-knowledge">—</span>
+      </a>
+      <p class="mz-nav-label mz-nav-label-gap">النظام</p>
+      <span class="mz-nav-item is-off" aria-disabled="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/></svg>
+        <span>الإعدادات</span>
+        <span class="mz-nav-soon">قريبًا</span>
+      </span>
+      <span class="mz-nav-item is-off" aria-disabled="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        <span>سجل النشاط</span>
+        <span class="mz-nav-soon">قريبًا</span>
+      </span>
+    </nav>
+
+    <div class="mz-side-foot">
+      <div class="mz-service">
+        <span class="mz-dot" aria-hidden="true"></span>
+        <div>
+          <b>الخدمة تعمل</b>
+          <span class="mz-service-sub">آخر فحص قبل دقيقتين</span>
+        </div>
+      </div>
+      <div class="mz-me">
+        <span class="mz-avatar" aria-hidden="true">ع</span>
+        <div class="mz-me-text">
+          <b>عبدالرحمن</b>
+          <span>مشرف عام</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="mz-scrim" id="mz-side-scrim" hidden></div>
+
+  <!-- ============ Page shell ============ -->
+  <div class="mz-shell">
+    <header class="mz-top">
+      <div class="mz-top-start">
+        <button class="mz-iconbtn mz-only-sm" id="mz-menu-btn" type="button" aria-label="فتح القائمة" aria-controls="mz-side" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+        <nav class="mz-crumbs" aria-label="مسار الصفحة">
+          <span class="mz-crumb">ميزان</span>
+          <span class="mz-crumb-sep" aria-hidden="true">/</span>
+          <span class="mz-crumb is-now" id="mz-crumb-now">نظرة عامة</span>
+        </nav>
+        <span class="mz-tag-mock">نموذج أولي · بيانات وهمية</span>
+      </div>
+      <div class="mz-top-end">
+        <button class="mz-iconbtn" type="button" aria-label="الإشعارات" data-toast="لا توجد إشعارات جديدة في النموذج الأولي.">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+        </button>
+        <button class="mz-avatar-btn" type="button" aria-label="حساب المشرف — عبدالرحمن" data-toast="إعدادات الحساب غير مفعّلة في النموذج الأولي.">ع</button>
+      </div>
+    </header>
+
+    <main class="mz-main" id="mz-main" tabindex="-1">
+
+      <!-- ================= OVERVIEW ================= -->
+      <section class="mz-view" data-view="overview" aria-labelledby="h-overview">
+        <div class="mz-viewhead">
+          <div>
+            <p class="mz-eyebrow">OVERVIEW</p>
+            <h2 class="mz-h2" id="h-overview">نظرة عامة</h2>
+            <p class="mz-sub">حركة الاستخدام وجودة الإجابات في ميزان — اليوم وآخر 30 يومًا.</p>
+          </div>
+          <div class="mz-actions">
+            <button class="mz-btn" type="button" data-toast="التصدير غير مفعّل في النموذج الأولي.">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+              <span>تصدير التقرير</span>
+            </button>
+            <a class="mz-btn mz-btn-ink" href="#/knowledge">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              <span>مراجعة المواد</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="mz-kpis" id="kpi-strip" aria-label="مؤشرات الأداء الرئيسية"></div>
+
+        <section class="mz-card mz-rhythm" aria-labelledby="h-rhythm">
+          <div class="mz-cardhead">
+            <div>
+              <h3 class="mz-h3" id="h-rhythm">إيقاع اليوم</h3>
+              <p class="mz-card-sub">عدد الأسئلة في كل ساعة — بتوقيت الرياض</p>
+            </div>
+            <p class="mz-peak" id="rhythm-peak"></p>
+          </div>
+          <div class="mz-rhythm-bars" id="rhythm-bars" role="img" aria-label="رسم لعدد الأسئلة على مدار 24 ساعة"></div>
+          <div class="mz-rhythm-axis" aria-hidden="true">
+            <span>12 ص</span><span>6 ص</span><span>12 م</span><span>6 م</span><span>12 ص</span>
+          </div>
+        </section>
+
+        <div class="mz-grid-2">
+          <section class="mz-card" aria-labelledby="h-chart">
+            <div class="mz-cardhead">
+              <div>
+                <h3 class="mz-h3" id="h-chart">حجم الأسئلة</h3>
+                <p class="mz-card-sub" id="chart-sub">آخر 30 يومًا</p>
+              </div>
+              <div class="mz-seg" role="group" aria-label="المدة الزمنية">
+                <button type="button" data-range="7" aria-pressed="false">أسبوع</button>
+                <button type="button" data-range="30" aria-pressed="true">شهر</button>
+                <button type="button" data-range="90" aria-pressed="false">ربع</button>
+              </div>
+            </div>
+            <div class="mz-chart" id="chart-bars" aria-hidden="true"></div>
+            <dl class="mz-chart-stats" id="chart-stats"></dl>
+          </section>
+
+          <section class="mz-card" aria-labelledby="h-cats">
+            <div class="mz-cardhead">
+              <h3 class="mz-h3" id="h-cats">التصنيفات الأكثر طلبًا</h3>
+            </div>
+            <ol class="mz-cats" id="cat-list"></ol>
+          </section>
+        </div>
+
+        <div class="mz-grid-2">
+          <section class="mz-card" aria-labelledby="h-recent">
+            <div class="mz-cardhead">
+              <h3 class="mz-h3" id="h-recent">أحدث الأسئلة</h3>
+              <a class="mz-link" href="#/questions">عرض الكل</a>
+            </div>
+            <div class="mz-tablewrap">
+              <table class="mz-table">
+                <thead>
+                  <tr>
+                    <th scope="col">السؤال</th>
+                    <th scope="col">التصنيف</th>
+                    <th scope="col">الحالة</th>
+                    <th scope="col">الوقت</th>
+                  </tr>
+                </thead>
+                <tbody id="recent-body"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="mz-card mz-queue-card" aria-labelledby="h-queue">
+            <div class="mz-cardhead">
+              <h3 class="mz-h3" id="h-queue">بانتظار التوثيق</h3>
+              <span class="mz-count-pill" id="queue-count"></span>
+            </div>
+            <ul class="mz-queue" id="queue-list"></ul>
+            <div class="mz-cardfoot">
+              <a class="mz-btn mz-btn-block" href="#/knowledge">فتح قاعدة المعرفة</a>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ================= USERS ================= -->
+      <section class="mz-view" data-view="users" aria-labelledby="h-users" hidden>
+        <div class="mz-viewhead">
+          <div>
+            <p class="mz-eyebrow">USERS</p>
+            <h2 class="mz-h2" id="h-users">المستخدمون</h2>
+            <p class="mz-sub" id="users-sub">—</p>
+          </div>
+          <div class="mz-actions">
+            <button class="mz-btn" type="button" data-toast="التصدير غير مفعّل في النموذج الأولي.">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+              <span>تصدير CSV</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="mz-card mz-toolbar">
+          <label class="mz-field-search">
+            <span class="mz-sr">البحث في المستخدمين</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="users-q" placeholder="ابحث بالاسم أو البريد الإلكتروني…" autocomplete="off" />
+          </label>
+          <div class="mz-chips" role="group" aria-label="تصفية المستخدمين حسب الحالة" id="users-chips">
+            <button type="button" class="mz-chip" data-filter="all" aria-pressed="true">الكل <span class="mz-chip-count"></span></button>
+            <button type="button" class="mz-chip" data-filter="active" aria-pressed="false">نشط <span class="mz-chip-count"></span></button>
+            <button type="button" class="mz-chip" data-filter="new" aria-pressed="false">جديد <span class="mz-chip-count"></span></button>
+            <button type="button" class="mz-chip" data-filter="pending" aria-pressed="false">بريد غير موثّق <span class="mz-chip-count"></span></button>
+          </div>
+        </div>
+
+        <div class="mz-card">
+          <div class="mz-tablewrap">
+            <table class="mz-table">
+              <thead>
+                <tr>
+                  <th scope="col">المستخدم</th>
+                  <th scope="col">الحالة</th>
+                  <th scope="col">طريقة الدخول</th>
+                  <th scope="col">تقدّم الختمة</th>
+                  <th scope="col">آخر ظهور</th>
+                  <th scope="col">تاريخ الانضمام</th>
+                </tr>
+              </thead>
+              <tbody id="users-body"></tbody>
+            </table>
+          </div>
+          <div class="mz-tablefoot">
+            <p id="users-range" aria-live="polite"></p>
+            <div class="mz-pager">
+              <button class="mz-iconbtn mz-iconbtn-sm" id="users-prev" type="button" aria-label="الصفحة السابقة">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+              <span class="mz-pageno" id="users-page"></span>
+              <button class="mz-iconbtn mz-iconbtn-sm" id="users-next" type="button" aria-label="الصفحة التالية">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= KNOWLEDGE ================= -->
+      <section class="mz-view" data-view="knowledge" aria-labelledby="h-knowledge" hidden>
+        <div class="mz-viewhead">
+          <div>
+            <p class="mz-eyebrow">KNOWLEDGE</p>
+            <h2 class="mz-h2" id="h-knowledge">قاعدة المعرفة الموثّقة</h2>
+            <p class="mz-sub">المواد التي يعتمد عليها «ذكاء إسلامي موثّق» في الإجابة.</p>
+          </div>
+          <div class="mz-actions">
+            <button class="mz-btn mz-btn-ink" type="button" data-toast="إضافة المواد غير مفعّلة في النموذج الأولي.">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              <span>إضافة مادة</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="mz-kpis mz-kpis-sm mz-kpis-3" id="knowledge-stats" aria-label="ملخص قاعدة المعرفة"></div>
+
+        <div class="mz-card mz-toolbar">
+          <label class="mz-field-search">
+            <span class="mz-sr">البحث في المواد</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="knowledge-q" placeholder="ابحث في العناوين والمصادر…" autocomplete="off" />
+          </label>
+          <div class="mz-chips" role="group" aria-label="تصفية المواد حسب التصنيف" id="knowledge-chips"></div>
+        </div>
+
+        <div class="mz-card">
+          <div class="mz-tablewrap">
+            <table class="mz-table">
+              <thead>
+                <tr>
+                  <th scope="col">المادة</th>
+                  <th scope="col">التصنيف</th>
+                  <th scope="col">الموثوقية</th>
+                  <th scope="col">الحالة</th>
+                  <th scope="col">أُضيفت</th>
+                </tr>
+              </thead>
+              <tbody id="knowledge-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= QUESTIONS ================= -->
+      <section class="mz-view" data-view="questions" aria-labelledby="h-questions" hidden>
+        <div class="mz-viewhead">
+          <div>
+            <p class="mz-eyebrow">QUESTIONS</p>
+            <h2 class="mz-h2" id="h-questions">الأسئلة والمحادثات</h2>
+            <p class="mz-sub" id="questions-sub">—</p>
+          </div>
+        </div>
+
+        <div class="mz-card mz-toolbar">
+          <label class="mz-field-search">
+            <span class="mz-sr">البحث في الأسئلة</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="questions-q" placeholder="ابحث في نص السؤال أو اسم المستخدم…" autocomplete="off" />
+          </label>
+          <div class="mz-chips" role="group" aria-label="تصفية الأسئلة حسب الحالة" id="questions-chips">
+            <button type="button" class="mz-chip" data-status="all" aria-pressed="true">الكل <span class="mz-chip-count"></span></button>
+            <button type="button" class="mz-chip" data-status="verified" aria-pressed="false">موثّقة <span class="mz-chip-count"></span></button>
+            <button type="button" class="mz-chip" data-status="review" aria-pressed="false">بحاجة مراجعة <span class="mz-chip-count"></span></button>
+            <button type="button" class="mz-chip" data-status="unanswered" aria-pressed="false">بلا إجابة <span class="mz-chip-count"></span></button>
+          </div>
+        </div>
+
+        <div class="mz-card">
+          <div class="mz-tablewrap">
+            <table class="mz-table">
+              <thead>
+                <tr>
+                  <th scope="col">السؤال</th>
+                  <th scope="col">المستخدم</th>
+                  <th scope="col">التصنيف</th>
+                  <th scope="col">زمن الاستجابة</th>
+                  <th scope="col">الحالة</th>
+                  <th scope="col">الوقت</th>
+                </tr>
+              </thead>
+              <tbody id="questions-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ============ User detail drawer ============ -->
+  <div class="mz-scrim" id="mz-drawer-scrim" hidden></div>
+  <aside class="mz-drawer" id="mz-drawer" role="dialog" aria-modal="true" aria-labelledby="mz-drawer-name" aria-hidden="true"></aside>
+
+  <!-- ============ Toast ============ -->
+  <div class="mz-toast" id="mz-toast" role="status" aria-live="polite"></div>
+
+  <script src="mock-data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
